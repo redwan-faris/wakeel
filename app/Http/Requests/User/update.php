@@ -15,9 +15,9 @@ class Update extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['sometimes', 'string', 'max:255'],
-            'email' => ['sometimes', 'string', 'email', 'max:255', Rule::unique('users')->ignore($this->route('user'))],
-            'password' => ['sometimes', 'string', 'min:8'],
+            'name'        => ['sometimes', 'string', 'max:255'],
+            'national_id' => ['sometimes', 'string', 'max:255', Rule::unique('users')->ignore($this->route('user'))],
+            'phone'       => ['sometimes', 'string', 'max:20'],
         ];
     }
 }

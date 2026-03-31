@@ -16,42 +16,29 @@ class UserController extends BaseController
 
     public function index(): JsonResponse
     {
-        $users = $this->userRepository->index();
-
-        return $this->successResponse(UserResource::collection($users));
+        return $this->successResponse(UserResource::collection($this->userRepository->index()));
     }
 
     public function store(CreateUserRequest $request): JsonResponse
     {
-        $data = $request->validated();
-        $data['password'] = bcrypt($data['password']);
-
-        $user = $this->userRepository->store($data);
+        $user = $this->userRepository->store($request->validated());
 
         return $this->successResponse(new UserResource($user), 'User created successfully', 201);
     }
 
-    public function show(int $id): JsonResponse
+    public function show(string $id): JsonResponse
     {
-        $user = $this->userRepository->show($id);
-
-        return $this->successResponse(new UserResource($user));
+        return $this->successResponse(new UserResource($this->userRepository->show($id)));
     }
 
-    public function update(UpdateUserRequest $request, int $id): JsonResponse
+    public function update(UpdateUserRequest $request, string $id): JsonResponse
     {
-        $data = $request->validated();
-
-        if (isset($data['password'])) {
-            $data['password'] = bcrypt($data['password']);
-        }
-
-        $user = $this->userRepository->update($id, $data);
+        $user = $this->userRepository->update($id, $request->validated());
 
         return $this->successResponse(new UserResource($user), 'User updated successfully');
     }
 
-    public function destroy(int $id): JsonResponse
+    public function destroy(string $id): JsonResponse
     {
         $this->userRepository->destroy($id);
 
