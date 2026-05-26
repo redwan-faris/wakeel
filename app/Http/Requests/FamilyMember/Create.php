@@ -11,11 +11,14 @@ class Create extends FormRequest
     public function rules(): array
     {
         return [
-            'family_id'  => ['required', 'uuid', 'exists:families,id'],
-            'user_id'    => ['required', 'uuid', 'exists:users,id'],
-            'relation'   => ['required', 'string', 'in:father,mother,child'],
-            'birth_date' => ['nullable', 'date'],
-            'is_head'    => ['boolean'],
+            'family_id'   => ['required', 'uuid', 'exists:families,id'],
+            'name'        => ['required', 'string', 'max:255'],
+            'national_id' => ['nullable', 'string', 'max:50'],
+            'phone'       => ['nullable', 'string', 'max:20'],
+            'gender'      => ['nullable', 'string', 'in:male,female'],
+            'relation'    => ['required', 'string', 'in:father,mother,child'],
+            'birth_date'  => ['nullable', 'date'],
+            'is_head'     => ['boolean'],
         ];
     }
 }

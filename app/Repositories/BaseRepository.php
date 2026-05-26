@@ -27,7 +27,7 @@ abstract class BaseRepository implements RepositoryInterface
         return $query->paginate(request()->get('per_page', 15));
     }
 
-    public function show(int $id)
+    public function show(string $id)
     {
         return $this->model->findOrFail($id);
     }
@@ -37,7 +37,7 @@ abstract class BaseRepository implements RepositoryInterface
         return $this->model->create($data);
     }
 
-    public function update(int $id, array $data)
+    public function update(string $id, array $data)
     {
         $record = $this->show($id);
         $record->update($data);
@@ -45,7 +45,7 @@ abstract class BaseRepository implements RepositoryInterface
         return $record->fresh();
     }
 
-    public function destroy(int $id): bool
+    public function destroy(string $id): bool
     {
         $record = $this->show($id);
 

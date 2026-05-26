@@ -11,13 +11,25 @@ class Family extends Model
 {
     use HasFactory, HasUuids;
 
-    public array $allowedFilters = ['name', 'province', 'district'];
+    public array $allowedFilters = ['name', 'province', 'district', 'ration_card_number', 'neighborhood', 'agent_name'];
 
-    public array $allowedSorts = ['name', 'registered_at', 'created_at'];
+    public array $allowedSorts = ['name', 'registered_at', 'created_at', 'ration_card_number'];
 
     public array $allowedIncludes = ['members', 'rations', 'payments'];
 
-    protected $fillable = ['name', 'address', 'province', 'district', 'registered_at'];
+    protected $fillable = [
+        'ration_card_number',
+        'name',
+        'head_profession',
+        'address',
+        'province',
+        'district',
+        'neighborhood',
+        'alley',
+        'house_number',
+        'agent_name',
+        'registered_at',
+    ];
 
     protected $casts = ['registered_at' => 'datetime'];
 

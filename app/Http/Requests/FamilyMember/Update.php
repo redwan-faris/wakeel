@@ -11,11 +11,14 @@ class Update extends FormRequest
     public function rules(): array
     {
         return [
-            'family_id'  => ['sometimes', 'uuid', 'exists:families,id'],
-            'user_id'    => ['sometimes', 'uuid', 'exists:users,id'],
-            'relation'   => ['sometimes', 'string', 'in:father,mother,child'],
-            'birth_date' => ['nullable', 'date'],
-            'is_head'    => ['boolean'],
+            'family_id'   => ['sometimes', 'uuid', 'exists:families,id'],
+            'name'        => ['sometimes', 'string', 'max:255'],
+            'national_id' => ['nullable', 'string', 'max:50'],
+            'phone'       => ['nullable', 'string', 'max:20'],
+            'gender'      => ['nullable', 'string', 'in:male,female'],
+            'relation'    => ['sometimes', 'string', 'in:father,mother,child'],
+            'birth_date'  => ['nullable', 'date'],
+            'is_head'     => ['boolean'],
         ];
     }
 }
